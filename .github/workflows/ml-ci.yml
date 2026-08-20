@@ -1,0 +1,30 @@
+name: ML CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pytest pandas scikit-learn
+
+      - name: Run data validation tests
+        run: pytest module6/test_data_validation.py -v
+
+      - name: Run model quality tests
+        run: pytest module6/test_model_quality.py -v
