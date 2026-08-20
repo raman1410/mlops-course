@@ -1,0 +1,15 @@
+# Nested git repo from Module 4 - kept separate intentionally
+module4/
+module4-clone/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# MLflow local state (large binary files, regenerable)
+module3/mlflow.db
+module3/mlruns/
+
+# macOS
+.DS_Store
